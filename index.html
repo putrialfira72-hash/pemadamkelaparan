@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemadam Kelaparan</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#fff8e1;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(90deg,#e53935,#fbc02d,#43a047);
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.slogan{
+  font-size:12px;
+  opacity:0.9;
+  margin-top:3px;
+}
+
+/* MENU */
+.container{
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.card{
+  background:white;
+  display:flex;
+  gap:10px;
+  padding:10px;
+  border-radius:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+  width:80px;
+  height:80px;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+.info{
+  flex:1;
+}
+
+.title{
+  font-weight:bold;
+}
+
+.price{
+  color:#43a047;
+  font-weight:bold;
+  margin:3px 0;
+}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.btn{
+  width:26px;
+  height:26px;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.add{background:#43a047;color:white;}
+.minus{background:#e53935;color:white;}
+
+/* CHECKOUT */
+.checkout{
+  margin:15px;
+  padding:12px;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+select, textarea{
+  width:100%;
+  padding:8px;
+  margin-top:8px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+.order-btn{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  background:#fbc02d;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:8px;
+}
+
+/* CART BAR */
+.cart-bar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  padding:12px;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.1);
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔥 PEMADAM KELAPARAN</div>
+  <div class="slogan">Enak, murah, nagih</div>
+</header>
+
+<!-- MENU -->
+<div class="container">
+
+  <!-- THAI TEA -->
+  <div class="card">
+    <img src="https://media.istockphoto.com/id/2190128804/id/foto/siap-untuk-minum-es-thai-teh-susu-disajikan-dengan-latar-belakang-putih-dalam-konsep-terisolasi.jpg?s=612x612&w=0&k=20&c=qz7c1yqHTC8OlUf_cpp8HYz_UWd1oGDmECyQ1KGWvqU=">
+    <div class="info">
+      <div class="title">Thai Tea</div>
+      <div class="price">Rp 6.000</div>
+      <div class="qty">
+        <button class="btn minus" onclick="minus(0)">-</button>
+        <span id="q0">0</span>
+        <button class="btn add" onclick="add(0)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCHA -->
+  <div class="card">
+    <img src="https://img.freepik.com/fotos-premium/iced-matcha-green-tea-latte-in-plastikbecher-mit-eis-isoliert-auf-weissem-hintergrund_40453-12816.jpg?w=360">
+    <div class="info">
+      <div class="title">Matcha</div>
+      <div class="price">Rp 6.000</div>
+      <div class="qty">
+        <button class="btn minus" onclick="minus(1)">-</button>
+        <span id="q1">0</span>
+        <button class="btn add" onclick="add(1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP MIE -->
+  <div class="card">
+    <img src="https://down-id.img.susercontent.com/file/33d2516e5d6b9483a26dab9045bd0454">
+    <div class="info">
+      <div class="title">Pop Mie Rebus</div>
+      <div class="price">Rp 8.000</div>
+      <div class="qty">
+        <button class="btn minus" onclick="minus(2)">-</button>
+        <span id="q2">0</span>
+        <button class="btn add" onclick="add(2)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KERIPIK PISANG -->
+  <div class="card">
+    <img src="https://media.indozone.id/crop/1200x630:0x0/smart/photo/indizone/2022/08/02/o8sAbYl/cara-membuat-keripik-pisang-yang-renyah-dan-tahan-lama-simple53.jpg">
+    <div class="info">
+      <div class="title">Keripik Pisang</div>
+      <div class="price">Rp 1.000</div>
+      <div class="qty">
+        <button class="btn minus" onclick="minus(3)">-</button>
+        <span id="q3">0</span>
+        <button class="btn add" onclick="add(3)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAKWAN -->
+  <div class="card">
+    <img src="https://i.ytimg.com/vi/5qv20xT3Yjs/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBQfz2GqPizW9s4SnkElMq4j9e90g">
+    <div class="info">
+      <div class="title">Bakwan</div>
+      <div class="price">Rp 1.000</div>
+      <div class="qty">
+        <button class="btn minus" onclick="minus(4)">-</button>
+        <span id="q4">0</span>
+        <button class="btn add" onclick="add(4)">+</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout">
+  <h3>Checkout</h3>
+
+  <label>Metode Pembayaran</label>
+  <select id="pay">
+    <option>COD (Bayar di Tempat)</option>
+    <option>Transfer Bank</option>
+    <option>Dana / OVO / Gopay</option>
+  </select>
+
+  <textarea id="note" placeholder="Catatan tambahan..."></textarea>
+
+  <button class="order-btn" onclick="order()">Pesan via WhatsApp</button>
+</div>
+
+<!-- CART -->
+<div class="cart-bar">
+  <div>Total: <span id="total">0</span> item</div>
+</div>
+
+<script>
+
+let qty=[0,0,0,0,0];
+
+let menu=[
+  "Thai Tea",
+  "Matcha",
+  "Pop Mie Rebus",
+  "Keripik Pisang",
+  "Bakwan"
+];
+
+function update(){
+  for(let i=0;i<5;i++){
+    document.getElementById("q"+i).innerText=qty[i];
+  }
+
+  document.getElementById("total").innerText =
+    qty.reduce((a,b)=>a+b,0);
+}
+
+function add(i){
+  qty[i]++;
+  update();
+}
+
+function minus(i){
+  if(qty[i]>0){
+    qty[i]--;
+    update();
+  }
+}
+
+function order(){
+
+  let text="Pesanan Pemadam Kelaparan:%0A";
+
+  for(let i=0;i<5;i++){
+    if(qty[i]>0){
+      text+=menu[i]+" x "+qty[i]+"%0A";
+    }
+  }
+
+  text+="%0APembayaran: "+document.getElementById("pay").value;
+  text+="%0ACatatan: "+document.getElementById("note").value;
+
+  window.open("https://wa.me/6282193461504?text="+text);
+}
+
+</script>
+
+</body>
+</html>
